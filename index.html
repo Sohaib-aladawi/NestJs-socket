@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Chat Frontend</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+    }
+    #chat {
+      border: 1px solid #ccc;
+      height: 300px;
+      overflow-y: scroll;
+      margin-bottom: 10px;
+      padding: 10px;
+    }
+    #messageInput {
+      width: 80%;
+      padding: 10px;
+    }
+    #sendBtn {
+      padding: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Socket.IO Chat</h2>
+  <div id="chat"></div>
+
+  <input type="text" id="messageInput" placeholder="Type your message..." />
+  <button id="sendBtn">Send</button>
+
+  <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+  <script>
+    const socket = io('http://localhost:3002'); // update if backend is hosted elsewhere
+
+    const chatDiv = document.getElementById('chat');
+    const messageInput = document.getElementById('messageInput');
+    const sendBtn = document.getElementById('sendBtn');
+
+    function addMessage(text) {
+      const p = document.createElement('p');
+      p.textContent = text;
+      chatDiv.appendChild(p);
+      chatDiv.scrollTop = chatDiv.scrollHeight;
+    }
+
+    // Handle socket events
+    socket.on('connect', () => {
+      addMessage(`🟢 Connected as ${socket.id}`);
+    });
+
+    socket.on('user-join', (data) => {
+      addMessage(`🔔 ${data.message}`);
+    });
+
+    socket.on('user-leave', (data) => {
+      addMessage(`❌ ${data.message}`);
+    });
+
+    socket.on('reply', (data) => {
+      const sender = data.id ? data.id : 'Unknown';
+      addMessage(`📢 ${sender}: ${data.msg}`);
+    });
+
+    // Send message
+    sendBtn.addEventListener('click', () => {
+      const msg = messageInput.value.trim();
+      if (msg) {
+        socket.emit('newMessage', msg);
+        addMessage(`🧑 You: ${msg}`);
+        messageInput.value = '';
+      }
+    });
+
+    // Optional: send message on Enter key
+    messageInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        sendBtn.click();
+      }
+    });
+  </script>
+</body>
+</html>
