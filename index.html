@@ -62,8 +62,7 @@
     });
 
     socket.on('reply', (data) => {
-      const sender = data.id ? data.id : 'Unknown';
-      addMessage(`📢 ${sender}: ${data.msg}`);
+      addMessage(`📢 ${data.sender}: ${data.text} ${data.timestamp}`);
     });
 
     // Send message
