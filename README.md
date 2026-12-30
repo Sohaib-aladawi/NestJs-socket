@@ -1,11 +1,13 @@
-<img width="100%" alt="Real-time Chat" src="https://capsule-render.vercel.app/api?type=waving&color=0:1e1b4b,50:7c3aed,100:e0234e&height=200&section=header&text=Real-time%20Chat&fontSize=46&fontColor=ffffff&fontAlignY=35&desc=NestJS%20%2B%20Socket.IO&descSize=18&descAlignY=55&animation=fadeIn" />
+<img width="100%" alt="Real-time Chat" src="https://capsule-render.vercel.app/api?type=waving&color=0:1e1b4b,50:7c3aed,100:e0234e&height=200&section=header&text=Real-time%20Chat&fontSize=46&fontColor=ffffff&fontAlignY=35&desc=NestJS%20%2B%20Socket.IO&descSize=18&descAlignY=55" />
 
 <div align="center">
 
+<p>
 <img alt="NestJS" src="https://img.shields.io/badge/NestJS-E0234E?style=for-the-badge&logo=nestjs&logoColor=white" />
 <img alt="Socket.IO" src="https://img.shields.io/badge/Socket.IO-010101?style=for-the-badge&logo=socketdotio&logoColor=white" />
 <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white" />
 <img alt="WebSockets" src="https://img.shields.io/badge/WebSockets-4F46E5?style=for-the-badge&logo=socketdotio&logoColor=white" />
+</p>
 
 <p><i>A small group chat built to practise WebSockets in NestJS.</i></p>
 
